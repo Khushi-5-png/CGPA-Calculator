@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Subject-wise CGPA Calculator</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>CGPA Calculator</h1>
+        <p>Calculate your semester performance</p>
+
+        <!-- Student Details -->
+        <div class="student-details">
+
+            <h2>Student Details</h2>
+
+            <input
+                type="text"
+                id="studentName"
+                placeholder="Enter Student Name"
+            >
+
+            <input
+                type="text"
+                id="rollNumber"
+                placeholder="Enter Roll Number"
+            >
+
+        </div>
+
+        <!-- Subject Details -->
+        <div class="subject-section">
+
+            <h2>Subject Details</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Subject Name</th>
+                        <th>Credits</th>
+                        <th>Input Method</th>
+                        <th>Marks / Grade</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="subjectTable">
+
+                    <tr>
+
+                        <td>
+                            <input
+                                type="text"
+                                class="subjectName"
+                                placeholder="Subject Name"
+                            >
+                        </td>
+
+                        <td>
+                            <input
+                                type="number"
+                                class="credit"
+                                placeholder="Credits"
+                                min="1"
+                            >
+                        </td>
+
+                        <td>
+                            <select class="inputMethod">
+                                <option value="marks">Marks</option>
+                                <option value="grade">Grade</option>
+                            </select>
+                        </td>
+
+                        <td>
+                            <input
+                                type="number"
+                                class="marksInput"
+                                placeholder="Enter Marks"
+                                min="0"
+                                max="100"
+                            >
+
+                            <select
+                                class="gradeInput"
+                                style="display:none;"
+                            >
+                                <option value="">Select Grade</option>
+                                <option value="O">O</option>
+                                <option value="E">E</option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                                <option value="D">D</option>
+                                <option value="F">F</option>
+                            </select>
+                        </td>
+
+                        <td>
+                            <button
+                                type="button"
+                                class="removeSubject"
+                            >
+                                Remove
+                            </button>
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <!-- Buttons -->
+            <button type="button" id="addSubject">
+                + Add Subject
+            </button>
+
+            <button type="button" id="calculate">
+                Calculate CGPA
+            </button>
+
+        </div>
+
+        <!-- Result Section -->
+        <div id="result"></div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

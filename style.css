@@ -1,0 +1,185 @@
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* PAGE BACKGROUND */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+    padding: 40px 20px;
+    color: #263252;
+}
+
+/* MAIN CONTAINER */
+.container {
+    max-width: 1050px;
+    margin: auto;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(20, 20, 70, 0.2);
+}
+
+/* MAIN HEADING */
+h1 {
+    text-align: center;
+    font-size: 36px;
+    color: #4338a8;
+    margin-bottom: 10px;
+}
+
+p {
+    text-align: center;
+    color: #7b8194;
+    margin-bottom: 35px;
+    font-size: 16px;
+}
+
+h2 {
+    color: #303c68;
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+/* SECTION STYLING */
+.student-details,
+.subject-section {
+    margin-bottom: 35px;
+}
+
+/* INPUT FIELDS */
+input,
+select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #dce1ef;
+    border-radius: 9px;
+    background: #f9faff;
+    font-size: 14px;
+    color: #303c68;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus,
+select:focus {
+    border-color: #7564df;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(117, 100, 223, 0.12);
+}
+
+/* STUDENT DETAILS */
+.student-details input {
+    margin-bottom: 15px;
+}
+
+/* SUBJECT TABLE */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+}
+
+th {
+    background: #40358e;
+    color: white;
+    padding: 16px 10px;
+    font-size: 14px;
+}
+
+th:first-child {
+    border-radius: 9px 0 0 9px;
+}
+
+th:last-child {
+    border-radius: 0 9px 9px 0;
+}
+
+td {
+    padding: 5px;
+}
+
+td input,
+td select {
+    width: 100%;
+}
+
+/* BUTTONS */
+button {
+    padding: 13px 23px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #5145cd, #7964e8);
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 10px 8px 10px 0;
+    transition: 0.3s;
+    box-shadow: 0 4px 12px rgba(81, 69, 205, 0.2);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(81, 69, 205, 0.3);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* RESULT SECTION */
+#result {
+    margin-top: 25px;
+    padding: 25px;
+    background: linear-gradient(135deg, #f0edff, #e8edff);
+    border: 1px solid #ded9ff;
+    border-radius: 12px;
+    text-align: center;
+    color: #40358e;
+    font-size: 17px;
+    line-height: 2;
+}
+
+#result:empty {
+    display: none;
+}
+
+#result h2 {
+    color: #40358e;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 700px) {
+
+    body {
+        padding: 15px 10px;
+    }
+
+    .container {
+        padding: 22px 15px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    th, td {
+        min-width: 125px;
+    }
+
+    button {
+        margin-bottom: 10px;
+    }
+}
