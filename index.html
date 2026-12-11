@@ -63,9 +63,82 @@
 
             </div>
 
-        </div>
+       
+<!-- SGPA Result -->
 
-        <!-- Result -->
+<div id="result"></div>
+
+<!-- CGPA Calculator Section -->
+
+<div class="cgpa-section">
+
+    <h2>CGPA Calculator</h2>
+
+    <p>Enter your previous semester results</p>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Semester</th>
+                <th>SGPA</th>
+                <th>Credits</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="semesterTable">
+            <tr>
+                <td>Semester I</td>
+                <td>
+                    <input type="number" class="semesterSGPA"
+                           placeholder="Enter SGPA" min="0" max="10"
+                           step="0.01">
+                </td>
+                <td>
+                    <input type="number" class="semesterCredits"
+                           placeholder="Credits" min="1">
+                </td>
+                <td>
+                    <button type="button" class="removeSemester">
+                        Remove
+                    </button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Semester II</td>
+                <td>
+                    <input type="number" class="semesterSGPA"
+                           placeholder="Enter SGPA" min="0" max="10"
+                           step="0.01">
+                </td>
+                <td>
+                    <input type="number" class="semesterCredits"
+                           placeholder="Credits" min="1">
+                </td>
+                <td>
+                    <button type="button" class="removeSemester">
+                        Remove
+                    </button>
+                </td>
+            </tr>
+        </tbody>
+
+    </table>
+
+    <button type="button" id="addSemester">
+        + Add Semester
+    </button>
+
+    <button type="button" id="calculateCGPA">
+        Calculate CGPA
+    </button>
+
+    <div id="cgpaResult"></div>
+
+</div>
+
 
         <div id="result"></div>
 

@@ -161,6 +161,35 @@ button:active {
         padding: 15px 10px;
     }
 
+/* Main Calculator Container */
+
+.container {
+    max-width: 950px;
+    width: 100%;
+    margin: 20px auto;
+    padding: 35px;
+    background-color: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* Main Heading */
+
+h1 {
+    text-align: center;
+    color: #4c3b91;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+/* Description */
+
+.container > p {
+    text-align: center;
+    color: #666666;
+    margin-bottom: 30px;
+}
+
     .container {
         padding: 22px 15px;
     }
@@ -182,4 +211,252 @@ button:active {
     button {
         margin-bottom: 10px;
     }
+}
+
+/* Subject Section */
+
+.subject-section {
+    margin-top: 25px;
+}
+
+.subject-section h2 {
+    color: #4c3b91;
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+/* Table Design */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+thead {
+    background: #5b4baf;
+    color: white;
+}
+
+th, td {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #eeeeee;
+}
+
+th {
+    font-size: 15px;
+    letter-spacing: 0.5px;
+}
+
+tbody tr:hover {
+    background-color: #f5f3ff;
+}
+
+/* Input and Select Fields */
+
+input,
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cccccc;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus,
+select:focus {
+    border-color: #6c5ce7;
+    box-shadow: 0 0 5px rgba(108, 92, 231, 0.3);
+}
+
+input[readonly] {
+    background-color: #f0f0f0;
+    cursor: not-allowed;
+}
+
+/* Button Container */
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+/* Common Button Style */
+
+button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+/* Add Subject Button */
+
+#addSubject {
+    background-color: #6c5ce7;
+    color: white;
+}
+
+#addSubject:hover {
+    background-color: #5141c4;
+    transform: translateY(-2px);
+}
+
+/* Calculate Button */
+
+#calculate {
+    background-color: #16a085;
+    color: white;
+}
+
+#calculate:hover {
+    background-color: #117864;
+    transform: translateY(-2px);
+}
+
+/* Remove Button */
+
+.removeSubject {
+    background-color: #e74c3c;
+    color: white;
+    padding: 9px 14px;
+}
+
+.removeSubject:hover {
+    background-color: #c0392b;
+}
+
+/* Mobile Responsive Design */
+
+@media screen and (max-width: 768px) {
+
+    body {
+        padding: 15px 8px;
+    }
+
+    .container {
+        padding: 20px 12px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .subject-section h2 {
+        font-size: 19px;
+    }
+
+    table {
+        min-width: 550px;
+    }
+
+    .subject-section {
+        overflow-x: auto;
+    }
+
+    th, td {
+        padding: 10px;
+    }
+
+    .buttons {
+        flex-direction: column;
+    }
+
+    .buttons button {
+        width: 100%;
+    }
+}
+
+/* =====================================
+   CGPA CALCULATOR SECTION
+===================================== */
+
+.cgpa-section {
+    margin-top: 35px;
+    padding: 25px;
+    background-color: #f8f7ff;
+    border: 1px solid #e0dcf7;
+    border-radius: 12px;
+}
+
+.cgpa-section h2 {
+    color: #4c3b91;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.cgpa-section p {
+    color: #666;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* CGPA Table */
+
+.cgpa-section table {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.cgpa-section th {
+    background-color: #5b4baf;
+    color: white;
+}
+
+.cgpa-section td {
+    padding: 12px;
+}
+
+/* CGPA Buttons */
+
+#addSemester {
+    background-color: #6c5ce7;
+    color: white;
+    margin: 5px;
+}
+
+#calculateCGPA {
+    background-color: #16a085;
+    color: white;
+    margin: 5px;
+}
+
+#addSemester:hover,
+#calculateCGPA:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+/* CGPA Result */
+
+#cgpaResult {
+    margin-top: 25px;
+    padding: 25px;
+    background-color: #eeecff;
+    border: 1px solid #d9d3fa;
+    border-radius: 10px;
+    text-align: center;
+}
+
+#cgpaResult h2 {
+    color: #40327e;
+    margin-bottom: 18px;
+}
+
+#cgpaResult p {
+    margin: 12px 0;
+    color: #555;
+}
+
+#cgpaResult h2:last-child {
+    margin-top: 20px;
+    font-size: 26px;
 }
