@@ -6,8 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Smart SGPA Calculator</title>
-
+    <title>Smart Academic Performance Calculator</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -15,15 +14,15 @@
 
     <div class="container">
 
-        <h1>Smart SGPA Calculator</h1>
+        <h1>Smart Academic Performance Calculator</h1>
 
-        <p>Semester III Performance Calculator</p>
+        <p>Calculate your SGPA and CGPA together</p>
 
         <!-- Subject Details -->
 
         <div class="subject-section">
 
-            <h2>Semester III Subjects</h2>
+            <h2>Subject Details</h2>
 
             <table>
 
@@ -49,103 +48,96 @@
                 <span id="totalCredits">0</span>
             </h3>
 
-            <!-- Buttons -->
-
             <div class="buttons">
 
                 <button type="button" id="addSubject">
                     + Add Subject
                 </button>
 
-                <button type="button" id="calculate">
-                    Calculate SGPA
-                </button>
-
             </div>
 
-       
-<!-- SGPA Result -->
+        </div>
 
-<div id="result"></div>
+        <!-- Previous Semester Details -->
 
-<!-- CGPA Calculator Section -->
+        <div class="cgpa-section">
 
-<div class="cgpa-section">
+            <h2>Previous Semester Details</h2>
 
-    <h2>CGPA Calculator</h2>
+            <p>Enter your previous semester SGPA and credits</p>
 
-    <p>Enter your previous semester results</p>
+            <table>
 
-    <table>
+                <thead>
+                    <tr>
+                        <th>Semester</th>
+                        <th>SGPA</th>
+                        <th>Credits</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
 
-        <thead>
-            <tr>
-                <th>Semester</th>
-                <th>SGPA</th>
-                <th>Credits</th>
-                <th>Action</th>
-            </tr>
-        </thead>
+                <tbody id="semesterTable">
 
-        <tbody id="semesterTable">
-            <tr>
-                <td>Semester I</td>
-                <td>
-                    <input type="number" class="semesterSGPA"
-                           placeholder="Enter SGPA" min="0" max="10"
-                           step="0.01">
-                </td>
-                <td>
-                    <input type="number" class="semesterCredits"
-                           placeholder="Credits" min="1">
-                </td>
-                <td>
-                    <button type="button" class="removeSemester">
-                        Remove
-                    </button>
-                </td>
-            </tr>
+                    <tr>
+                        <td>Semester I</td>
+                        <td>
+                            <input type="number" class="semesterSGPA"
+                                placeholder="Enter SGPA" min="0" max="10"
+                                step="0.01">
+                        </td>
+                        <td>
+                            <input type="number" class="semesterCredits"
+                                placeholder="Credits" min="1">
+                        </td>
+                        <td>
+                            <button type="button" class="removeSemester">
+                                Remove
+                            </button>
+                        </td>
+                    </tr>
 
-            <tr>
-                <td>Semester II</td>
-                <td>
-                    <input type="number" class="semesterSGPA"
-                           placeholder="Enter SGPA" min="0" max="10"
-                           step="0.01">
-                </td>
-                <td>
-                    <input type="number" class="semesterCredits"
-                           placeholder="Credits" min="1">
-                </td>
-                <td>
-                    <button type="button" class="removeSemester">
-                        Remove
-                    </button>
-                </td>
-            </tr>
-        </tbody>
+                    <tr>
+                        <td>Semester II</td>
+                        <td>
+                            <input type="number" class="semesterSGPA"
+                                placeholder="Enter SGPA" min="0" max="10"
+                                step="0.01">
+                        </td>
+                        <td>
+                            <input type="number" class="semesterCredits"
+                                placeholder="Credits" min="1">
+                        </td>
+                        <td>
+                            <button type="button" class="removeSemester">
+                                Remove
+                            </button>
+                        </td>
+                    </tr>
 
-    </table>
+                </tbody>
 
-    <button type="button" id="addSemester">
-        + Add Semester
-    </button>
+            </table>
 
-    <button type="button" id="calculateCGPA">
-        Calculate CGPA
-    </button>
+            <button type="button" id="addSemester">
+                + Add Semester
+            </button>
 
-    <div id="cgpaResult"></div>
+            <!-- One Combined Calculation Button -->
 
-</div>
+            <button type="button" id="calculateBoth">
+                Calculate SGPA &amp; CGPA
+            </button>
 
+            <!-- Single Result Box -->
 
-        <div id="result"></div>
+            <div id="cgpaResult"></div>
+
+        </div>
 
     </div>
 
     <script src="script.js"></script>
 
 </body>
-
 </html>

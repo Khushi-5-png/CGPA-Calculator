@@ -42,15 +42,7 @@ const gradePoints = {
 
 
 // ==========================================
-// 3. CURRENT SEMESTER RESULT
-// ==========================================
-
-let currentSemesterSGPA = null;
-let currentSemesterCredits = 0;
-
-
-// ==========================================
-// 4. GRADE DROPDOWN OPTIONS
+// 3. GRADE DROPDOWN OPTIONS
 // ==========================================
 
 const gradeOptions = `
@@ -68,7 +60,7 @@ const gradeOptions = `
 
 
 // ==========================================
-// 5. CREATE SUBJECT SEARCH OPTIONS
+// 4. CREATE SUBJECT SEARCH OPTIONS
 // ==========================================
 
 const datalist = document.createElement("datalist");
@@ -89,7 +81,7 @@ document.body.appendChild(datalist);
 
 
 // ==========================================
-// 6. UPDATE TOTAL CREDITS
+// 5. UPDATE TOTAL CREDITS
 // ==========================================
 
 function updateTotalCredits() {
@@ -104,25 +96,16 @@ function updateTotalCredits() {
 
     });
 
-    const totalCreditsElement = document.getElementById("totalCredits");
-
-    if (totalCreditsElement) {
-        totalCreditsElement.textContent = total;
-    }
+    document.getElementById("totalCredits").textContent = total;
 
 }
 
 
 // ==========================================
-// 7. CLEAR OLD RESULTS WHEN SUBJECTS CHANGE
+// 6. CLEAR OLD RESULT
 // ==========================================
 
-function invalidateCurrentSemester() {
-
-    currentSemesterSGPA = null;
-    currentSemesterCredits = 0;
-
-    document.getElementById("result").innerHTML = "";
+function clearResult() {
 
     document.getElementById("cgpaResult").innerHTML = "";
 
@@ -130,7 +113,7 @@ function invalidateCurrentSemester() {
 
 
 // ==========================================
-// 8. ADD SUBJECT ROW
+// 7. ADD SUBJECT ROW
 // ==========================================
 
 function addSubjectRow() {
@@ -180,7 +163,7 @@ function addSubjectRow() {
 
 
 // ==========================================
-// 9. AUTOMATIC CREDIT FILLING
+// 8. AUTOMATIC CREDIT FILLING
 // ==========================================
 
 document.getElementById("subjectTable").addEventListener("input", function(event) {
@@ -213,7 +196,7 @@ document.getElementById("subjectTable").addEventListener("input", function(event
 
         updateTotalCredits();
 
-        invalidateCurrentSemester();
+        clearResult();
 
     }
 
@@ -221,20 +204,20 @@ document.getElementById("subjectTable").addEventListener("input", function(event
 
 
 // ==========================================
-// 10. ADD SUBJECT BUTTON
+// 9. ADD SUBJECT BUTTON
 // ==========================================
 
 document.getElementById("addSubject").addEventListener("click", function() {
 
     addSubjectRow();
 
-    invalidateCurrentSemester();
+    clearResult();
 
 });
 
 
 // ==========================================
-// 11. REMOVE SUBJECT
+// 10. REMOVE SUBJECT
 // ==========================================
 
 document.getElementById("subjectTable").addEventListener("click", function(event) {
@@ -245,19 +228,22 @@ document.getElementById("subjectTable").addEventListener("click", function(event
 
         updateTotalCredits();
 
-        invalidateCurrentSemester();
+        clearResult();
 
     }
 
 });
 
 
-// Clear result when a grade changes
+// ==========================================
+// 11. CLEAR RESULT WHEN GRADE CHANGES
+// ==========================================
+
 document.getElementById("subjectTable").addEventListener("change", function(event) {
 
     if (event.target.classList.contains("gradeInput")) {
 
-        invalidateCurrentSemester();
+        clearResult();
 
     }
 
@@ -265,99 +251,7 @@ document.getElementById("subjectTable").addEventListener("change", function(even
 
 
 // ==========================================
-// 12. CALCULATE SGPA
-// ==========================================
-
-document.getElementById("calculate").addEventListener("click", function() {
-
-    const rows = document.querySelectorAll("#subjectTable tr");
-
-    let totalCredits = 0;
-    let totalPoints = 0;
-
-    const selectedCodes = new Set();
-
-    if (rows.length === 0) {
-
-        alert("Please add at least one subject.");
-
-        return;
-
-    }
-
-    for (const row of rows) {
-
-        const subjectInput = row.querySelector(".subjectSearch");
-
-        const subjectName = subjectInput.value.trim();
-
-        const creditValue = row.querySelector(".credit").value;
-
-        const credit = Number(creditValue);
-
-        const grade = row.querySelector(".gradeInput").value;
-
-        const subject = subjects.find(item =>
-            item.name.toLowerCase() === subjectName.toLowerCase()
-        );
-
-        if (!subject || !creditValue || !grade) {
-
-            alert("Please select a valid subject and grade for every row.");
-
-            return;
-
-        }
-
-        if (selectedCodes.has(subject.code)) {
-
-            alert("Duplicate subjects are not allowed.");
-
-            return;
-
-        }
-
-        selectedCodes.add(subject.code);
-
-        totalCredits += credit;
-
-        totalPoints += credit * gradePoints[grade];
-
-    }
-
-    if (totalCredits <= 0) {
-
-        alert("Total credits must be greater than zero.");
-
-        return;
-
-    }
-
-    const sgpa = totalPoints / totalCredits;
-
-    // Save Semester III result for CGPA
-
-    currentSemesterSGPA = sgpa;
-
-    currentSemesterCredits = totalCredits;
-
-    document.getElementById("result").innerHTML = `
-        <h2>Semester III Result</h2>
-
-        <p><strong>Total Subjects:</strong> ${rows.length}</p>
-
-        <p><strong>Total Credits:</strong> ${totalCredits}</p>
-
-        <p><strong>Total Grade Points:</strong> ${totalPoints.toFixed(2)}</p>
-
-        <h2>SGPA: ${sgpa.toFixed(2)}</h2>
-    `;
-
-});
-
-
-// ==========================================
-// 13. ADD SEMESTER FOR CGPA
+// 12. ADD SEMESTER ROW
 // ==========================================
 
 function addSemesterRow() {
@@ -367,7 +261,7 @@ function addSemesterRow() {
     const row = document.createElement("tr");
 
     row.innerHTML = `
-        <td class="semesterName"></td>
+        <td></td>
 
         <td>
             <input
@@ -404,7 +298,7 @@ function addSemesterRow() {
 
 
 // ==========================================
-// 14. UPDATE SEMESTER NAMES
+// 13. UPDATE SEMESTER NAMES
 // ==========================================
 
 function updateSemesterNames() {
@@ -413,8 +307,7 @@ function updateSemesterNames() {
 
     rows.forEach((row, index) => {
 
-        row.querySelector(".semesterName").textContent =
-            `Semester ${index + 1}`;
+        row.cells[0].textContent = `Semester ${index + 1}`;
 
     });
 
@@ -422,18 +315,20 @@ function updateSemesterNames() {
 
 
 // ==========================================
-// 15. ADD SEMESTER BUTTON
+// 14. ADD SEMESTER BUTTON
 // ==========================================
 
 document.getElementById("addSemester").addEventListener("click", function() {
 
     addSemesterRow();
 
+    clearResult();
+
 });
 
 
 // ==========================================
-// 16. REMOVE SEMESTER
+// 15. REMOVE SEMESTER
 // ==========================================
 
 document.getElementById("semesterTable").addEventListener("click", function(event) {
@@ -444,98 +339,180 @@ document.getElementById("semesterTable").addEventListener("click", function(even
 
         updateSemesterNames();
 
-        document.getElementById("cgpaResult").innerHTML = "";
+        clearResult();
 
     }
 
 });
 
 
-// Clear CGPA result when previous semester details change
+// ==========================================
+// 16. CLEAR RESULT WHEN SEMESTER DETAILS CHANGE
+// ==========================================
 
 document.getElementById("semesterTable").addEventListener("input", function() {
 
-    document.getElementById("cgpaResult").innerHTML = "";
+    clearResult();
 
 });
 
 
 // ==========================================
-// 17. CALCULATE CGPA
+// 17. CALCULATE SGPA AND CGPA TOGETHER
 // ==========================================
 
-document.getElementById("calculateCGPA").addEventListener("click", function() {
+document.getElementById("calculateBoth").addEventListener("click", function() {
 
-    // Check whether Semester III SGPA is calculated
+    // Calculate SGPA
 
-    if (currentSemesterSGPA === null) {
+    const subjectRows = document.querySelectorAll("#subjectTable tr");
 
-        alert("Please calculate your Semester III SGPA first.");
+    let currentCredits = 0;
+
+    let currentPoints = 0;
+
+    const selectedCodes = new Set();
+
+    if (subjectRows.length === 0) {
+
+        alert("Please add at least one subject.");
 
         return;
 
     }
 
-    const rows = document.querySelectorAll("#semesterTable tr");
+    for (const row of subjectRows) {
 
-    let totalCredits = 0;
+        const subjectName = row.querySelector(".subjectSearch").value.trim();
 
-    let totalGradePoints = 0;
+        const creditValue = row.querySelector(".credit").value;
 
-    // Calculate previous semester results
+        const credit = Number(creditValue);
 
-    for (const row of rows) {
+        const grade = row.querySelector(".gradeInput").value;
 
-        const sgpaInput = row.querySelector(".semesterSGPA");
+        const subject = subjects.find(item =>
+            item.name.toLowerCase() === subjectName.toLowerCase()
+        );
 
-        const creditsInput = row.querySelector(".semesterCredits");
+        if (!subject || !creditValue || !grade) {
 
-        const sgpa = Number(sgpaInput.value);
-
-        const credits = Number(creditsInput.value);
-
-        if (
-            sgpaInput.value === "" ||
-            creditsInput.value === "" ||
-            !Number.isFinite(sgpa) ||
-            !Number.isFinite(credits) ||
-            sgpa < 0 ||
-            sgpa > 10 ||
-            credits <= 0
-        ) {
-
-            alert("Please enter valid SGPA and credits for every previous semester.");
+            alert("Please select a valid subject and grade for every row.");
 
             return;
 
         }
 
-        totalCredits += credits;
+        if (!Number.isFinite(credit) || credit <= 0) {
 
-        totalGradePoints += sgpa * credits;
+            alert("Please enter valid subject credits.");
+
+            return;
+
+        }
+
+        if (selectedCodes.has(subject.code)) {
+
+            alert("Duplicate subjects are not allowed.");
+
+            return;
+
+        }
+
+        selectedCodes.add(subject.code);
+
+        currentCredits += credit;
+
+        currentPoints += credit * gradePoints[grade];
 
     }
 
-    // Include current Semester III result
+    if (currentCredits <= 0) {
 
-    totalCredits += currentSemesterCredits;
+        alert("Total credits must be greater than zero.");
 
-    totalGradePoints += currentSemesterSGPA * currentSemesterCredits;
+        return;
+
+    }
+
+    const sgpa = currentPoints / currentCredits;
+
+
+    // Calculate CGPA using previous semesters
+
+    const semesterRows = document.querySelectorAll("#semesterTable tr");
+
+    let totalCredits = currentCredits;
+
+    let totalGradePoints = currentPoints;
+
+    for (const row of semesterRows) {
+
+        const sgpaInput = row.querySelector(".semesterSGPA");
+
+        const creditsInput = row.querySelector(".semesterCredits");
+
+        const sgpaValue = sgpaInput.value.trim();
+
+        const creditsValue = creditsInput.value.trim();
+
+        // Ignore completely empty semester rows
+
+        if (sgpaValue === "" && creditsValue === "") {
+
+            continue;
+
+        }
+
+        const previousSGPA = Number(sgpaValue);
+
+        const previousCredits = Number(creditsValue);
+
+        // Validate partially filled or incorrect rows
+
+        if (
+            sgpaValue === "" ||
+            creditsValue === "" ||
+            !Number.isFinite(previousSGPA) ||
+            !Number.isFinite(previousCredits) ||
+            previousSGPA < 0 ||
+            previousSGPA > 10 ||
+            previousCredits <= 0
+        ) {
+
+            alert("Please enter valid SGPA and credits for every filled semester.");
+
+            return;
+
+        }
+
+        totalCredits += previousCredits;
+
+        totalGradePoints += previousSGPA * previousCredits;
+
+    }
+
 
     // Calculate final CGPA
 
     const cgpa = totalGradePoints / totalCredits;
 
+
+    // Display both results in ONE result box
+
     document.getElementById("cgpaResult").innerHTML = `
+
         <h2>Overall Academic Result</h2>
 
-        <p><strong>Total Semesters:</strong> ${rows.length + 1}</p>
+        <h3>SGPA: ${sgpa.toFixed(2)}</h3>
 
-        <p><strong>Total Credits:</strong> ${totalCredits}</p>
+        <h3>CGPA: ${cgpa.toFixed(2)}</h3>
 
-        <p><strong>Weighted Grade Points:</strong> ${totalGradePoints.toFixed(2)}</p>
+        <p>
+            <strong>Total Credits Completed:</strong>
+            ${totalCredits}
+        </p>
 
-        <h2>CGPA: ${cgpa.toFixed(2)}</h2>
     `;
 
 });
