@@ -282,3 +282,17 @@ document.getElementById("calculateBoth").addEventListener("click", function() {
 addSubjectRow();
 updateTotalCredits();
 clearResult();
+// CLEAR ALL SUBJECTS
+
+document.getElementById("clearAll").addEventListener("click", function() {
+
+    const confirmClear = confirm("Are you sure you want to remove all subjects?");
+
+    if (confirmClear) {
+        document.getElementById("subjectTable").innerHTML = "";
+
+        updateTotalCredits();
+        clearResult();
+    }
+
+});

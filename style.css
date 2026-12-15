@@ -460,3 +460,15 @@ button {
     margin-top: 20px;
     font-size: 26px;
 }
+#clearAll {
+    background-color: #ffdddd;
+    color: #c62828;
+    border: 1px solid #f5b5b5;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#clearAll:hover {
+    background-color: #ffcaca;
+}
