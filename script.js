@@ -40,6 +40,11 @@ const gradePoints = {
     S: 0
 };
 
+
+// ==========================================
+// 3. GRADE DROPDOWN OPTIONS
+// ==========================================
+
 const gradeOptions = `
     <option value="">Select Grade</option>
     <option value="O">O</option>
@@ -55,57 +60,82 @@ const gradeOptions = `
 
 
 // ==========================================
-// 3. SUBJECT SEARCH LIST
+// 4. SUBJECT SEARCH LIST
 // ==========================================
 
 const datalist = document.createElement("datalist");
+
 datalist.id = "subjectOptions";
 
 subjects.forEach(subject => {
+
     const option = document.createElement("option");
+
     option.value = subject.name;
     option.label = subject.code;
+
     datalist.appendChild(option);
+
 });
 
 document.body.appendChild(datalist);
 
 
 // ==========================================
-// 4. UPDATE SUBJECT COUNT AND CREDITS
+// 5. CALCULATION STATUS
+// ==========================================
+
+let resultCalculated = false;
+
+
+// ==========================================
+// 6. UPDATE TOTAL CREDITS
 // ==========================================
 
 function updateTotalCredits() {
+
     const rows = document.querySelectorAll("#subjectTable tr");
 
     let totalCredits = 0;
 
     rows.forEach(row => {
-        const credit = Number(row.querySelector(".subjectCredits").value);
-        totalCredits += credit || 0;
+
+        const creditInput = row.querySelector(".subjectCredits");
+
+        totalCredits += Number(creditInput.value) || 0;
+
     });
 
     document.getElementById("totalCredits").textContent = totalCredits;
+
 }
 
 
 // ==========================================
-// 5. CLEAR OLD RESULT
+// 7. CLEAR OLD RESULTS
 // ==========================================
 
 function clearResult() {
+
+    resultCalculated = false;
+
     document.getElementById("totalSubjects").textContent = "0";
+
     document.getElementById("totalCreditsCompleted").textContent = "0";
+
     document.getElementById("sgpaValue").textContent = "0.00";
+
     document.getElementById("cgpaValue").textContent = "0.00";
+
 }
 
 
 // ==========================================
-// 6. ADD SUBJECT ROW
+// 8. ADD SUBJECT ROW
 // ==========================================
 
 function addSubjectRow() {
+
     const table = document.getElementById("subjectTable");
 
     const row = document.createElement("tr");
@@ -115,7 +145,8 @@ function addSubjectRow() {
             <input type="text"
                 class="subjectName"
                 list="subjectOptions"
-                placeholder="Search subject">
+                placeholder="Search subject"
+                autocomplete="off">
         </td>
 
         <td>
@@ -141,12 +172,14 @@ function addSubjectRow() {
     table.appendChild(row);
 
     clearResult();
+
     updateTotalCredits();
+
 }
 
 
 // ==========================================
-// 7. SUBJECT SEARCH AND CREDIT AUTO-FILL
+// 9. SUBJECT SEARCH AND CREDIT AUTO-FILL
 // ==========================================
 
 document.getElementById("subjectTable").addEventListener("input", function(event) {
@@ -154,59 +187,85 @@ document.getElementById("subjectTable").addEventListener("input", function(event
     if (event.target.classList.contains("subjectName")) {
 
         const row = event.target.closest("tr");
-        const selectedName = event.target.value;
 
-        const selectedSubject = subjects.find(
-            subject => subject.name.toLowerCase() === selectedName.toLowerCase()
+        const selectedName = event.target.value.trim();
+
+        const selectedSubject = subjects.find(subject =>
+            subject.name.toLowerCase() === selectedName.toLowerCase()
         );
 
         const creditInput = row.querySelector(".subjectCredits");
 
         if (selectedSubject) {
+
             creditInput.value = selectedSubject.credits;
+
             event.target.dataset.subjectCode = selectedSubject.code;
+
         } else {
+
             creditInput.value = "";
+
             delete event.target.dataset.subjectCode;
+
         }
 
         updateTotalCredits();
+
         clearResult();
+
     }
+
 });
 
 
 // ==========================================
-// 8. ADD AND REMOVE SUBJECTS
+// 10. ADD SUBJECT BUTTON
 // ==========================================
 
-document.getElementById("addSubject").addEventListener("click", addSubjectRow);
+document.getElementById("addSubject").addEventListener("click", function() {
+
+    addSubjectRow();
+
+});
+
+
+// ==========================================
+// 11. REMOVE SUBJECT BUTTON
+// ==========================================
 
 document.getElementById("subjectTable").addEventListener("click", function(event) {
 
     if (event.target.classList.contains("removeSubject")) {
+
         event.target.closest("tr").remove();
 
         updateTotalCredits();
+
         clearResult();
+
     }
+
 });
 
 
 // ==========================================
-// 9. CLEAR RESULT WHEN GRADE CHANGES
+// 12. CLEAR RESULT WHEN GRADE CHANGES
 // ==========================================
 
 document.getElementById("subjectTable").addEventListener("change", function(event) {
 
     if (event.target.classList.contains("subjectGrade")) {
+
         clearResult();
+
     }
+
 });
 
 
 // ==========================================
-// 10. CALCULATE SGPA AND CGPA TOGETHER
+// 13. CALCULATE SGPA AND CGPA TOGETHER
 // ==========================================
 
 document.getElementById("calculateBoth").addEventListener("click", function() {
@@ -229,23 +288,38 @@ document.getElementById("calculateBoth").addEventListener("click", function() {
         const credits = Number(creditInput.value);
         const grade = gradeInput.value;
 
-        if (!subjectName || !credits || !grade || gradePoints[grade] === undefined) {
-            alert("Please select a valid subject and grade for every row.");
+        if (!subjectName || !credits || !grade) {
+
+            alert("Please select a subject and grade for every row.");
+
+            clearResult();
+
             return;
+
         }
 
-        const subject = subjects.find(
-            item => item.name.toLowerCase() === subjectName.toLowerCase()
+        const subject = subjects.find(item =>
+            item.name.toLowerCase() === subjectName.toLowerCase()
         );
 
         if (!subject) {
-            alert("Please choose a subject from the subject list.");
+
+            alert("Please select a valid subject from the subject list.");
+
+            clearResult();
+
             return;
+
         }
 
         if (selectedSubjects.includes(subject.code)) {
+
             alert("You have selected the same subject more than once.");
+
+            clearResult();
+
             return;
+
         }
 
         selectedSubjects.push(subject.code);
@@ -255,44 +329,175 @@ document.getElementById("calculateBoth").addEventListener("click", function() {
         totalCredits += credits;
 
         totalPoints += credits * gradePoints[grade];
+
     }
 
-    if (totalSubjects === 0 || totalCredits === 0) {
+    if (totalSubjects === 0) {
+
         alert("Please add at least one subject.");
+
+        clearResult();
+
         return;
+
     }
+
+    // Calculate SGPA
 
     const sgpa = totalPoints / totalCredits;
 
-    // CGPA uses the same selected subjects in this calculator.
+    // CGPA uses the same selected subjects
+
     const cgpa = sgpa;
 
+    // Display results
+
     document.getElementById("totalSubjects").textContent = totalSubjects;
+
     document.getElementById("totalCreditsCompleted").textContent = totalCredits;
+
     document.getElementById("sgpaValue").textContent = sgpa.toFixed(2);
+
     document.getElementById("cgpaValue").textContent = cgpa.toFixed(2);
+
+    resultCalculated = true;
 
 });
 
 
 // ==========================================
-// 11. INITIALIZE
+// 14. CLEAR ALL SUBJECTS
 // ==========================================
-
-addSubjectRow();
-updateTotalCredits();
-clearResult();
-// CLEAR ALL SUBJECTS
 
 document.getElementById("clearAll").addEventListener("click", function() {
 
-    const confirmClear = confirm("Are you sure you want to remove all subjects?");
+    const table = document.getElementById("subjectTable");
+
+    if (table.rows.length === 0) {
+
+        alert("There are no subjects to clear!");
+
+        return;
+
+    }
+
+    const confirmClear = confirm(
+        "Are you sure you want to remove all selected subjects?"
+    );
 
     if (confirmClear) {
-        document.getElementById("subjectTable").innerHTML = "";
+
+        table.innerHTML = "";
 
         updateTotalCredits();
+
         clearResult();
+
+        addSubjectRow();
+
+        alert("All subjects have been cleared successfully!");
+
     }
 
 });
+
+
+// ==========================================
+// 15. DOWNLOAD RESULT WITH SUBJECT DETAILS
+// ==========================================
+
+document.getElementById("downloadResult").addEventListener("click", function() {
+
+    if (!resultCalculated) {
+
+        alert("Please calculate your results first!");
+
+        return;
+
+    }
+
+    const rows = document.querySelectorAll("#subjectTable tr");
+
+    let subjectDetails = "";
+
+    rows.forEach((row, index) => {
+
+        const subject = row.querySelector(".subjectName").value;
+        const credits = row.querySelector(".subjectCredits").value;
+        const grade = row.querySelector(".subjectGrade").value;
+        const points = gradePoints[grade];
+
+        subjectDetails += `
+${index + 1}. ${subject}
+   Credits: ${credits}
+   Grade: ${grade}
+   Grade Points: ${points}
+--------------------------------
+`;
+
+    });
+
+    const totalSubjects =
+        document.getElementById("totalSubjects").textContent;
+
+    const totalCredits =
+        document.getElementById("totalCreditsCompleted").textContent;
+
+    const sgpa =
+        document.getElementById("sgpaValue").textContent;
+
+    const cgpa =
+        document.getElementById("cgpaValue").textContent;
+
+    const report = `
+SMART ACADEMIC PERFORMANCE CALCULATOR
+======================================
+
+SUBJECT DETAILS
+${subjectDetails}
+
+CALCULATION SUMMARY
+--------------------------------
+Total Subjects: ${totalSubjects}
+Total Credits Completed: ${totalCredits}
+
+SGPA: ${sgpa}
+CGPA: ${cgpa}
+
+======================================
+Generated by Smart Academic Performance Calculator
+`;
+
+    const blob = new Blob([report], {
+        type: "text/plain"
+    });
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "Academic_Result.txt";
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    document.body.removeChild(link);
+
+    setTimeout(() => {
+        URL.revokeObjectURL(url);
+    }, 1000);
+
+});
+
+
+// ==========================================
+// 16. INITIALIZE PROJECT
+// ==========================================
+
+addSubjectRow();
+
+updateTotalCredits();
+
+clearResult();

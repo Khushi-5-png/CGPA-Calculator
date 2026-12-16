@@ -18,7 +18,8 @@
 
         <p>Calculate your SGPA and CGPA together</p>
 
-        <!-- Subject Details -->
+
+        <!-- SUBJECT DETAILS -->
 
         <div class="subject-section">
 
@@ -36,12 +37,9 @@
                 </thead>
 
                 <tbody id="subjectTable">
-                    <!-- Subject rows are added using JavaScript -->
                 </tbody>
 
             </table>
-
-            <!-- Total Credits -->
 
             <h3>
                 Total Credits:
@@ -63,7 +61,7 @@
         </div>
 
 
-        <!-- Calculation Summary -->
+        <!-- CALCULATION SUMMARY -->
 
         <div class="cgpa-section">
 
@@ -93,11 +91,128 @@
 
             </div>
 
-            <!-- One Combined Calculation Button -->
-
             <button type="button" id="calculateBoth">
                 Calculate SGPA &amp; CGPA
             </button>
+
+            <button type="button" id="downloadResult">
+                Download Result
+            </button>
+
+        </div>
+
+
+        <!-- UNIVERSITY GRADE REFERENCE -->
+
+        <div class="grade-section">
+
+            <h2>University Grade Reference</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Grade</th>
+                        <th>Description</th>
+                        <th>Grade Point</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>O</td>
+                        <td>Outstanding</td>
+                        <td>10</td>
+                    </tr>
+
+                    <tr>
+                        <td>E</td>
+                        <td>Excellent</td>
+                        <td>9</td>
+                    </tr>
+
+                    <tr>
+                        <td>A</td>
+                        <td>Very Good</td>
+                        <td>8</td>
+                    </tr>
+
+                    <tr>
+                        <td>B</td>
+                        <td>Good</td>
+                        <td>7</td>
+                    </tr>
+
+                    <tr>
+                        <td>C</td>
+                        <td>Fair / Average</td>
+                        <td>6</td>
+                    </tr>
+
+                    <tr>
+                        <td>D</td>
+                        <td>Pass</td>
+                        <td>5</td>
+                    </tr>
+
+                    <tr>
+                        <td>F</td>
+                        <td>Failed</td>
+                        <td>2</td>
+                    </tr>
+
+                    <tr>
+                        <td>M</td>
+                        <td>Malpractice</td>
+                        <td>0</td>
+                    </tr>
+
+                    <tr>
+                        <td>S</td>
+                        <td>Absent</td>
+                        <td>0</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- HOW IT WORKS -->
+
+        <div class="formula-section">
+
+            <h2>How Is SGPA Calculated?</h2>
+
+            <p>
+                SGPA is calculated using the weighted average
+                of grade points and subject credits.
+            </p>
+
+            <div class="formula-box">
+
+                <h3>SGPA Formula</h3>
+
+                <p>
+                    SGPA = Sum of (Credits × Grade Points)
+                    / Total Credits
+                </p>
+
+            </div>
+
+            <h3>How Is CGPA Calculated?</h3>
+
+            <p>
+                In this version, CGPA is calculated using
+                the same selected subjects and credits as SGPA.
+            </p>
+
+            <p>
+                Therefore, both values will be identical.
+            </p>
 
         </div>
 
