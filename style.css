@@ -472,3 +472,20 @@ button {
 #clearAll:hover {
     background-color: #ffcaca;
 }
+/* PRINT RESULT BUTTON */
+
+#printResult {
+    background: #2563eb;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+#printResult:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
