@@ -88,7 +88,7 @@ let resultData = null;
 
 
 // ==========================================
-// 6. COMMON ELEMENTS
+// 6. COMMON HTML ELEMENTS
 // ==========================================
 
 const subjectTable = document.getElementById("subjectTable");
@@ -96,6 +96,10 @@ const subjectTable = document.getElementById("subjectTable");
 const previousCGPAInput = document.getElementById("previousCGPA");
 
 const previousCreditsInput = document.getElementById("previousCredits");
+
+const historyContainer = document.getElementById("historyContainer");
+
+const HISTORY_KEY = "academicCalculationHistory";
 
 
 // ==========================================
@@ -117,6 +121,7 @@ function updateTotalCredits() {
     });
 
     document.getElementById("totalCredits").textContent = totalCredits;
+
 }
 
 
@@ -136,6 +141,7 @@ function clearResult() {
     document.getElementById("sgpaValue").textContent = "0.00";
 
     document.getElementById("cgpaValue").textContent = "0.00";
+
 }
 
 
@@ -183,6 +189,7 @@ function addSubjectRow() {
     clearResult();
 
     updateTotalCredits();
+
 }
 
 
@@ -215,12 +222,15 @@ subjectTable.addEventListener("input", function(event) {
             creditInput.value = "";
 
             delete event.target.dataset.subjectCode;
+
         }
 
         updateTotalCredits();
 
         clearResult();
+
     }
+
 });
 
 
@@ -248,7 +258,9 @@ subjectTable.addEventListener("click", function(event) {
         updateTotalCredits();
 
         clearResult();
+
     }
+
 });
 
 
@@ -261,7 +273,9 @@ subjectTable.addEventListener("change", function(event) {
     if (event.target.classList.contains("subjectGrade")) {
 
         clearResult();
+
     }
+
 });
 
 
@@ -273,38 +287,36 @@ previousCGPAInput.addEventListener("input", clearResult);
 
 previousCreditsInput.addEventListener("input", clearResult);
 
-
 // ==========================================
-// 15. GET AND VALIDATE PREVIOUS SEMESTER DETAILS
+// 15. VALIDATE PREVIOUS SEMESTER DETAILS
 // ==========================================
 
 function getPreviousSemesterDetails() {
 
-    const previousCGPAText = previousCGPAInput.value.trim();
+    const cgpaText = previousCGPAInput.value.trim();
 
-    const previousCreditsText = previousCreditsInput.value.trim();
+    const creditsText = previousCreditsInput.value.trim();
 
-    const previousCGPA = Number(previousCGPAText);
-
-    const previousCredits = Number(previousCreditsText);
-
-    if (
-        previousCGPAInput.value.trim() === "" &&
-        previousCreditsInput.value.trim() === ""
-    ) {
+    if (cgpaText === "" && creditsText === "") {
 
         return {
             previousCGPA: 0,
             previousCredits: 0
         };
+
     }
 
-    if (previousCreditsText === "" || previousCGPAInput.value.trim() === "") {
+    if (cgpaText === "" || creditsText === "") {
 
         alert("Please enter both Previous CGPA and Previous Total Credits.");
 
         return null;
+
     }
+
+    const previousCGPA = Number(cgpaText);
+
+    const previousCredits = Number(creditsText);
 
     if (
         !Number.isFinite(previousCGPA) ||
@@ -315,6 +327,7 @@ function getPreviousSemesterDetails() {
         alert("Previous CGPA must be between 0 and 10.");
 
         return null;
+
     }
 
     if (
@@ -325,17 +338,19 @@ function getPreviousSemesterDetails() {
         alert("Previous Total Credits must be greater than zero.");
 
         return null;
+
     }
 
     return {
         previousCGPA,
         previousCredits
     };
+
 }
 
 
 // ==========================================
-// 16. GET AND VALIDATE CURRENT SUBJECTS
+// 16. GET CURRENT SEMESTER DETAILS
 // ==========================================
 
 function getCurrentSemesterDetails() {
@@ -347,6 +362,7 @@ function getCurrentSemesterDetails() {
     let totalPoints = 0;
 
     const selectedSubjects = [];
+
     const subjectDetails = [];
 
     for (const row of rows) {
@@ -368,6 +384,7 @@ function getCurrentSemesterDetails() {
             alert("Please select a subject and grade for every row.");
 
             return null;
+
         }
 
         const subject = subjects.find(item =>
@@ -379,6 +396,7 @@ function getCurrentSemesterDetails() {
             alert("Please select a valid subject from the subject list.");
 
             return null;
+
         }
 
         if (selectedSubjects.includes(subject.code)) {
@@ -386,6 +404,7 @@ function getCurrentSemesterDetails() {
             alert("You have selected the same subject more than once.");
 
             return null;
+
         }
 
         selectedSubjects.push(subject.code);
@@ -399,12 +418,19 @@ function getCurrentSemesterDetails() {
         totalPoints += credits * points;
 
         subjectDetails.push({
+
             code: subject.code,
+
             name: subject.name,
+
             credits: credits,
+
             grade: grade,
+
             points: points
+
         });
+
     }
 
     if (totalSubjects === 0) {
@@ -412,19 +438,26 @@ function getCurrentSemesterDetails() {
         alert("Please add at least one subject.");
 
         return null;
+
     }
 
     return {
+
         totalSubjects,
+
         totalCredits,
+
         totalPoints,
+
         subjectDetails
+
     };
+
 }
 
 
 // ==========================================
-// 17. CALCULATE SGPA AND CUMULATIVE CGPA
+// 17. CALCULATE SGPA AND CGPA
 // ==========================================
 
 function calculateResults() {
@@ -436,6 +469,7 @@ function calculateResults() {
         clearResult();
 
         return;
+
     }
 
     const previous = getPreviousSemesterDetails();
@@ -445,28 +479,29 @@ function calculateResults() {
         clearResult();
 
         return;
+
     }
 
-    // Current semester SGPA
+    // Calculate current semester SGPA
 
     const sgpa = current.totalPoints / current.totalCredits;
 
-    // Previous semester weighted grade points
+    // Calculate previous semester grade points
 
     const previousPoints =
         previous.previousCGPA * previous.previousCredits;
 
-    // Total cumulative credits
+    // Calculate cumulative credits
 
     const cumulativeCredits =
         previous.previousCredits + current.totalCredits;
 
-    // Cumulative CGPA
+    // Calculate cumulative CGPA
 
     const cgpa =
         (previousPoints + current.totalPoints) / cumulativeCredits;
 
-    // Save result for Download and Print
+    // Store complete result
 
     resultData = {
 
@@ -489,9 +524,10 @@ function calculateResults() {
         subjectDetails: current.subjectDetails,
 
         generatedDate: new Date().toLocaleString("en-IN")
+
     };
 
-    // Display results
+    // Display result
 
     document.getElementById("totalSubjects").textContent =
         current.totalSubjects;
@@ -506,6 +542,7 @@ function calculateResults() {
         cgpa.toFixed(2);
 
     resultCalculated = true;
+
 }
 
 
@@ -519,7 +556,6 @@ document.getElementById("calculateBoth").addEventListener("click", function() {
 
 });
 
-
 // ==========================================
 // 19. CLEAR ALL SUBJECTS
 // ==========================================
@@ -531,10 +567,11 @@ document.getElementById("clearAll").addEventListener("click", function() {
         alert("There are no subjects to clear!");
 
         return;
+
     }
 
     const confirmClear = confirm(
-        "Are you sure you want to remove all selected subjects?"
+        "Are you sure you want to remove all subjects?"
     );
 
     if (confirmClear) {
@@ -545,15 +582,15 @@ document.getElementById("clearAll").addEventListener("click", function() {
 
         clearResult();
 
-        addSubjectRow();
-
         alert("All subjects have been cleared successfully!");
+
     }
+
 });
 
 
 // ==========================================
-// 20. DOWNLOAD PROFESSIONAL ACADEMIC RESULT
+// 20. DOWNLOAD ACADEMIC RESULT
 // ==========================================
 
 document.getElementById("downloadResult").addEventListener("click", function() {
@@ -563,6 +600,7 @@ document.getElementById("downloadResult").addEventListener("click", function() {
         alert("Please calculate your results first!");
 
         return;
+
     }
 
     let subjectDetailsText = "";
@@ -578,14 +616,15 @@ ${index + 1}. ${subject.name}
 
 --------------------------------------------
 `;
+
     });
 
     const report = `
 ============================================================
-             SMART ACADEMIC PERFORMANCE CALCULATOR
+         SMART ACADEMIC PERFORMANCE CALCULATOR
 ============================================================
 
-                       ACADEMIC RESULT
+                     ACADEMIC RESULT
 
 ------------------------------------------------------------
 
@@ -594,7 +633,7 @@ SUBJECT DETAILS
 ${subjectDetailsText}
 
 ============================================================
-                    CALCULATION SUMMARY
+                  CALCULATION SUMMARY
 ============================================================
 
 Previous CGPA             : ${resultData.previousCGPA.toFixed(2)}
@@ -611,7 +650,7 @@ Total Credits Completed   : ${resultData.cumulativeCredits}
 
 SGPA                      : ${resultData.sgpa.toFixed(2)}
 
-Cumulative CGPA           : ${resultData.cgpa.toFixed(2)}
+CGPA                      : ${resultData.cgpa.toFixed(2)}
 
 ============================================================
 
@@ -620,8 +659,6 @@ Result Generated On : ${resultData.generatedDate}
 ------------------------------------------------------------
 
        Generated by Smart Academic Performance Calculator
-
-                  Thank You!
 
 ============================================================
 `;
@@ -644,11 +681,8 @@ Result Generated On : ${resultData.generatedDate}
 
     document.body.removeChild(link);
 
-    setTimeout(() => {
+    URL.revokeObjectURL(url);
 
-        URL.revokeObjectURL(url);
-
-    }, 1000);
 });
 
 
@@ -663,6 +697,7 @@ document.getElementById("printResult").addEventListener("click", function() {
         alert("Please calculate your results first!");
 
         return;
+
     }
 
     let subjectRows = "";
@@ -679,6 +714,7 @@ document.getElementById("printResult").addEventListener("click", function() {
                 <td>${subject.points}</td>
             </tr>
         `;
+
     });
 
     const printWindow = window.open("", "_blank");
@@ -688,6 +724,7 @@ document.getElementById("printResult").addEventListener("click", function() {
         alert("Please allow pop-ups to print your result.");
 
         return;
+
     }
 
     printWindow.document.write(`
@@ -698,8 +735,6 @@ document.getElementById("printResult").addEventListener("click", function() {
 
             <meta charset="UTF-8">
 
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
             <title>Academic Result</title>
 
             <style>
@@ -708,24 +743,20 @@ document.getElementById("printResult").addEventListener("click", function() {
                     font-family: Arial, sans-serif;
                     padding: 30px;
                     color: #222;
-                    background: white;
+                }
+
+                h1, h2 {
+                    text-align: center;
                 }
 
                 h1 {
-                    text-align: center;
                     color: #2563eb;
                     font-size: 24px;
-                }
-
-                h2 {
-                    text-align: center;
-                    margin-top: 25px;
                 }
 
                 .date {
                     text-align: center;
                     color: #555;
-                    margin-bottom: 25px;
                 }
 
                 table {
@@ -752,10 +783,6 @@ document.getElementById("printResult").addEventListener("click", function() {
                     border-radius: 8px;
                 }
 
-                .summary p {
-                    font-size: 16px;
-                }
-
                 .footer {
                     text-align: center;
                     margin-top: 40px;
@@ -774,9 +801,6 @@ document.getElementById("printResult").addEventListener("click", function() {
                         print-color-adjust: exact;
                     }
 
-                    .summary {
-                        break-inside: avoid;
-                    }
                 }
 
             </style>
@@ -830,7 +854,7 @@ document.getElementById("printResult").addEventListener("click", function() {
 
                 <p><strong>SGPA: ${resultData.sgpa.toFixed(2)}</strong></p>
 
-                <p><strong>Cumulative CGPA: ${resultData.cgpa.toFixed(2)}</strong></p>
+                <p><strong>CGPA: ${resultData.cgpa.toFixed(2)}</strong></p>
 
             </div>
 
@@ -859,13 +883,274 @@ document.getElementById("printResult").addEventListener("click", function() {
 
 });
 
+// ==========================================
+// 22. GET SAVED HISTORY FROM LOCAL STORAGE
+// ==========================================
+
+function getHistory() {
+
+    try {
+
+        const savedHistory = localStorage.getItem(HISTORY_KEY);
+
+        return savedHistory ? JSON.parse(savedHistory) : [];
+
+    } catch (error) {
+
+        console.error("Unable to read calculation history:", error);
+
+        return [];
+
+    }
+
+}
+
 
 // ==========================================
-// 22. INITIALIZE PROJECT
+// 23. SAVE HISTORY TO LOCAL STORAGE
 // ==========================================
+
+function storeHistory(history) {
+
+    try {
+
+        localStorage.setItem(
+            HISTORY_KEY,
+            JSON.stringify(history)
+        );
+
+        return true;
+
+    } catch (error) {
+
+        console.error("Unable to save calculation history:", error);
+
+        alert("Unable to save history. Please check your browser storage.");
+
+        return false;
+
+    }
+
+}
+
+
+// ==========================================
+// 24. SAVE CALCULATED RESULT
+// ==========================================
+
+document.getElementById("saveResultBtn").addEventListener("click", function() {
+
+    if (!resultCalculated || !resultData) {
+
+        alert("Please calculate your SGPA and CGPA first!");
+
+        return;
+
+    }
+
+    const history = getHistory();
+    const searchInput = document.getElementById("historySearch");
+
+const searchText = searchInput
+    ? searchInput.value.toLowerCase().trim()
+    : "";
+
+const filteredHistory = history.filter(record => {
+    return (
+        record.generatedDate.toLowerCase().includes(searchText) ||
+        record.sgpa.toString().includes(searchText) ||
+        record.cgpa.toString().includes(searchText)
+    );
+});
+
+    const savedRecord = {
+
+        id: Date.now(),
+
+        sgpa: resultData.sgpa,
+
+        cgpa: resultData.cgpa,
+
+        totalCredits: resultData.cumulativeCredits,
+
+        totalSubjects: resultData.totalSubjects,
+
+        previousCGPA: resultData.previousCGPA,
+
+        previousCredits: resultData.previousCredits,
+
+        currentCredits: resultData.currentCredits,
+
+        generatedDate: resultData.generatedDate,
+
+        subjectDetails: resultData.subjectDetails
+
+    };
+
+    history.unshift(savedRecord);
+
+    if (storeHistory(history)) {
+
+        displayHistory();
+
+        alert("Your academic result has been saved successfully!");
+
+    }
+
+});
+
+
+// ==========================================
+// 25. DISPLAY ACADEMIC CALCULATION HISTORY
+// ==========================================
+
+function displayHistory() {
+
+    const history = getHistory();
+
+    historyContainer.innerHTML = "";
+
+    if (history.length === 0) {
+
+        const message = document.createElement("p");
+
+        message.textContent = "No saved results yet.";
+
+        historyContainer.appendChild(message);
+
+        return;
+
+    }
+
+    const table = document.createElement("table");
+
+    const thead = document.createElement("thead");
+
+    thead.innerHTML = `
+        <tr>
+            <th>Date</th>
+            <th>SGPA</th>
+            <th>CGPA</th>
+            <th>Total Credits</th>
+            <th>Action</th>
+        </tr>
+    `;
+
+    table.appendChild(thead);
+
+    const tbody = document.createElement("tbody");
+
+    history.forEach(record => {
+
+        const row = document.createElement("tr");
+
+        const dateCell = document.createElement("td");
+
+        const sgpaCell = document.createElement("td");
+
+        const cgpaCell = document.createElement("td");
+
+        const creditsCell = document.createElement("td");
+
+        const actionCell = document.createElement("td");
+
+        dateCell.textContent = record.generatedDate;
+
+        sgpaCell.textContent = Number(record.sgpa).toFixed(2);
+
+        cgpaCell.textContent = Number(record.cgpa).toFixed(2);
+
+        creditsCell.textContent = record.totalCredits;
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.type = "button";
+
+        deleteButton.textContent = "Delete";
+
+        deleteButton.classList.add("deleteHistory");
+
+        deleteButton.dataset.id = record.id;
+
+        actionCell.appendChild(deleteButton);
+
+        row.appendChild(dateCell);
+
+        row.appendChild(sgpaCell);
+
+        row.appendChild(cgpaCell);
+
+        row.appendChild(creditsCell);
+
+        row.appendChild(actionCell);
+
+        tbody.appendChild(row);
+
+    });
+
+    table.appendChild(tbody);
+
+    historyContainer.appendChild(table);
+
+}
+
+
+// ==========================================
+// 26. DELETE INDIVIDUAL HISTORY RECORD
+// ==========================================
+
+historyContainer.addEventListener("click", function(event) {
+
+    if (event.target.classList.contains("deleteHistory")) {
+
+        const recordId = Number(event.target.dataset.id);
+
+        const confirmDelete = confirm(
+            "Are you sure you want to delete this saved result?"
+        );
+
+        if (!confirmDelete) {
+
+            return;
+
+        }
+
+        const history = getHistory();
+
+        const updatedHistory = history.filter(record =>
+            record.id !== recordId
+        );
+
+        if (storeHistory(updatedHistory)) {
+
+            displayHistory();
+
+            alert("Saved result deleted successfully!");
+
+        }
+
+    }
+
+});
+
+// ==========================================
+// 27. INITIALIZE PROJECT
+// ==========================================
+
+// Add first subject row
 
 addSubjectRow();
 
+// Update total credits
+
 updateTotalCredits();
 
+// Reset result display
+
 clearResult();
+
+// Load previously saved academic history
+
+displayHistory();
+
+console.log("Smart Academic Performance Calculator loaded successfully!");

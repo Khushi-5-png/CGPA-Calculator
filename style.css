@@ -516,3 +516,81 @@ button {
     box-sizing: border-box;
     font-size: 15px;
 }
+/* =====================================
+   ACADEMIC CALCULATION HISTORY
+===================================== */
+
+.history-section {
+    margin-top: 35px;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.history-section h2 {
+    color: #263b80;
+    margin-bottom: 10px;
+}
+
+.history-section p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+/* History Table */
+
+#historyContainer table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+#historyContainer th,
+#historyContainer td {
+    padding: 13px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+#historyContainer th {
+    background: #263b80;
+    color: white;
+}
+
+#historyContainer tr:nth-child(even) {
+    background: #f4f6fc;
+}
+
+#historyContainer tr:hover {
+    background: #eaf0ff;
+}
+
+/* Delete History Button */
+
+.deleteHistory {
+    background: #e53935;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.deleteHistory:hover {
+    background: #b71c1c;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+    .history-section {
+        padding: 15px;
+        overflow-x: auto;
+    }
+
+    #historyContainer table {
+        min-width: 550px;
+    }
+}

@@ -7,6 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Smart Academic Performance Calculator</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -131,17 +132,44 @@
 
             <!-- ACTION BUTTONS -->
 
-            <button type="button" id="calculateBoth">
-                Calculate SGPA &amp; CGPA
-            </button>
+            <div class="result-buttons">
 
-            <button type="button" id="downloadResult">
-                Download Result
-            </button>
+                <button type="button" id="calculateBoth">
+                    Calculate SGPA &amp; CGPA
+                </button>
 
-            <button type="button" id="printResult">
-                Print Result
-            </button>
+                <button type="button" id="downloadResult">
+                    Download Result
+                </button>
+
+                <button type="button" id="printResult">
+                    Print Result
+                </button>
+
+                <button type="button" id="saveResultBtn">
+                    Save Result
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACADEMIC CALCULATION HISTORY -->
+
+        <div class="history-section">
+
+            <h2>Academic Calculation History</h2>
+
+            <p>
+                View your previously saved academic results.
+            </p>
+
+            <div id="historyContainer">
+
+                <p>No saved results yet.</p>
+
+            </div>
 
         </div>
 
