@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -18,6 +18,31 @@
         <h1>Smart Academic Performance Calculator</h1>
 
         <p>Calculate your SGPA and CGPA together</p>
+
+        <!-- SEMESTER SELECTION -->
+
+        <div class="semester-section">
+
+            <h2>Semester Management</h2>
+
+            <label for="semesterSelect">
+                Select Your Semester:
+            </label>
+
+            <select id="semesterSelect">
+
+                <option value="Semester 1">Semester 1</option>
+                <option value="Semester 2">Semester 2</option>
+                <option value="Semester 3">Semester 3</option>
+                <option value="Semester 4">Semester 4</option>
+                <option value="Semester 5">Semester 5</option>
+                <option value="Semester 6">Semester 6</option>
+                <option value="Semester 7">Semester 7</option>
+                <option value="Semester 8">Semester 8</option>
+
+            </select>
+
+        </div>
 
 
         <!-- SUBJECT DETAILS -->
@@ -68,7 +93,6 @@
 
             <h2>Calculation Summary</h2>
 
-
             <!-- PREVIOUS SEMESTER DETAILS -->
 
             <div class="previous-semester">
@@ -106,6 +130,11 @@
             <!-- RESULT DETAILS -->
 
             <div class="result-details">
+
+                <h3>
+                    Selected Semester:
+                    <span id="resultSemester">Semester 1</span>
+                </h3>
 
                 <h3>
                     Total Subjects:
@@ -192,59 +221,15 @@
 
                 <tbody>
 
-                    <tr>
-                        <td>O</td>
-                        <td>Outstanding</td>
-                        <td>10</td>
-                    </tr>
-
-                    <tr>
-                        <td>E</td>
-                        <td>Excellent</td>
-                        <td>9</td>
-                    </tr>
-
-                    <tr>
-                        <td>A</td>
-                        <td>Very Good</td>
-                        <td>8</td>
-                    </tr>
-
-                    <tr>
-                        <td>B</td>
-                        <td>Good</td>
-                        <td>7</td>
-                    </tr>
-
-                    <tr>
-                        <td>C</td>
-                        <td>Fair / Average</td>
-                        <td>6</td>
-                    </tr>
-
-                    <tr>
-                        <td>D</td>
-                        <td>Pass</td>
-                        <td>5</td>
-                    </tr>
-
-                    <tr>
-                        <td>F</td>
-                        <td>Failed</td>
-                        <td>2</td>
-                    </tr>
-
-                    <tr>
-                        <td>M</td>
-                        <td>Malpractice</td>
-                        <td>0</td>
-                    </tr>
-
-                    <tr>
-                        <td>S</td>
-                        <td>Absent</td>
-                        <td>0</td>
-                    </tr>
+                    <tr><td>O</td><td>Outstanding</td><td>10</td></tr>
+                    <tr><td>E</td><td>Excellent</td><td>9</td></tr>
+                    <tr><td>A</td><td>Very Good</td><td>8</td></tr>
+                    <tr><td>B</td><td>Good</td><td>7</td></tr>
+                    <tr><td>C</td><td>Fair / Average</td><td>6</td></tr>
+                    <tr><td>D</td><td>Pass</td><td>5</td></tr>
+                    <tr><td>F</td><td>Failed</td><td>2</td></tr>
+                    <tr><td>M</td><td>Malpractice</td><td>0</td></tr>
+                    <tr><td>S</td><td>Absent</td><td>0</td></tr>
 
                 </tbody>
 
@@ -298,11 +283,9 @@
 
     </div>
 
-
-    <!-- JAVASCRIPT -->
-
     <script src="script.js"></script>
 
 </body>
 
 </html>
+```
