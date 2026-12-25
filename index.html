@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -18,6 +17,7 @@
         <h1>Smart Academic Performance Calculator</h1>
 
         <p>Calculate your SGPA and CGPA together</p>
+
 
         <!-- SEMESTER SELECTION -->
 
@@ -93,6 +93,7 @@
 
             <h2>Calculation Summary</h2>
 
+
             <!-- PREVIOUS SEMESTER DETAILS -->
 
             <div class="previous-semester">
@@ -147,13 +148,13 @@
                 </h3>
 
                 <h3>
-                    SGPA:
-                    <span id="sgpaValue">0.00</span>
+                    CGPA:
+                    <span id="cgpaValue">0.00</span>
                 </h3>
 
                 <h3>
-                    CGPA:
-                    <span id="cgpaValue">0.00</span>
+                    SGPA:
+                    <span id="sgpaValue">0.00</span>
                 </h3>
 
             </div>
@@ -191,10 +192,50 @@
             <h2>Academic Calculation History</h2>
 
             <p>
-                View your previously saved academic results.
+                View and search your previously saved academic results.
             </p>
 
-            <div id="historyContainer">
+
+            <!-- HISTORY SEARCH -->
+
+            <div class="history-search-section">
+
+                <label for="historySearch">
+                    Search Academic Results:
+                </label>
+
+                <div class="history-search-box">
+
+                    <span class="history-search-icon"
+                          aria-hidden="true">
+                        &#128269;
+                    </span>
+
+                    <input
+                        type="text"
+                        id="historySearch"
+                        placeholder="Search by SGPA or CGPA..."
+                        autocomplete="off"
+                    >
+
+                    <button
+                        type="button"
+                        id="clearHistorySearch"
+                        title="Clear search"
+                        aria-label="Clear history search"
+                    >
+                        &times;
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- SAVED HISTORY -->
+
+            <div id="historyContainer"
+                 aria-live="polite">
 
                 <p>No saved results yet.</p>
 
@@ -222,13 +263,21 @@
                 <tbody>
 
                     <tr><td>O</td><td>Outstanding</td><td>10</td></tr>
+
                     <tr><td>E</td><td>Excellent</td><td>9</td></tr>
+
                     <tr><td>A</td><td>Very Good</td><td>8</td></tr>
+
                     <tr><td>B</td><td>Good</td><td>7</td></tr>
+
                     <tr><td>C</td><td>Fair / Average</td><td>6</td></tr>
+
                     <tr><td>D</td><td>Pass</td><td>5</td></tr>
+
                     <tr><td>F</td><td>Failed</td><td>2</td></tr>
+
                     <tr><td>M</td><td>Malpractice</td><td>0</td></tr>
+
                     <tr><td>S</td><td>Absent</td><td>0</td></tr>
 
                 </tbody>
@@ -288,4 +337,3 @@
 </body>
 
 </html>
-```

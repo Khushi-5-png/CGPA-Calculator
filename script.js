@@ -340,6 +340,11 @@ const saveResultBtn =
 const historyContainer =
     document.getElementById("historyContainer");
 
+const historySearch =
+    document.getElementById("historySearch");
+    const clearHistorySearch =
+    document.getElementById("clearHistorySearch");
+
 
 // ==========================================
 // 5. RESULT VARIABLES
@@ -1756,3 +1761,20 @@ console.log(
 console.log(
     `Total available subjects: ${subjects.length}`
 );
+// ==========================================
+// HISTORY SEARCH FUNCTIONALITY
+// ==========================================
+
+// Search saved academic results
+historySearch.addEventListener("input", displayHistory);
+
+// Clear history search
+clearHistorySearch.addEventListener("click", function () {
+
+    historySearch.value = "";
+
+    displayHistory();
+
+    historySearch.focus();
+
+}); 
